@@ -1,0 +1,18 @@
+{
+  "name": "canadadigitoba",
+  "version": "1.0.0",
+  "description": "CanadaDigitoba – Immigration Consultation Platform (MERN)",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.5.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

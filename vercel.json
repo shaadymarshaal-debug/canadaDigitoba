@@ -1,0 +1,12 @@
+{
+  "buildCommand": "cd client && npm install && npm run build",
+  "outputDirectory": "client/dist",
+  "installCommand": "npm install",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/health",       "destination": "/api/health" },
+    { "source": "/api/contact",      "destination": "/api/contact" },
+    { "source": "/api/consultation", "destination": "/api/consultation" },
+    { "source": "/((?!api).*)",      "destination": "/index.html" }
+  ]
+}
