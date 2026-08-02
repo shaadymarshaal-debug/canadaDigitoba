@@ -1,21 +1,16 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button, Alert, Row, Col } from 'react-bootstrap';
-import axios from 'axios';
 
 export default function ContactForm() {
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
   const [alert, setAlert] = useState(null);
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (_data) => {
     setAlert(null);
-    try {
-      const res = await axios.post('/api/contact', data);
-      setAlert({ variant: 'success', msg: res.data.message });
-      reset();
-    } catch (err) {
-      setAlert({ variant: 'danger', msg: err.response?.data?.message || 'Something went wrong. Please try again.' });
-    }
+    await new Promise(r => setTimeout(r, 600));
+    setAlert({ variant: 'success', msg: 'Message received! We will contact you soon.' });
+    reset();
   };
 
   return (

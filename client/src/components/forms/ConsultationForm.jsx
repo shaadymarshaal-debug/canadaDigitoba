@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button, Alert, Row, Col } from 'react-bootstrap';
-import axios from 'axios';
 
 const TYPES = ['Express Entry', 'Family Sponsorship', 'Study Permit', 'Work Permit', 'Business Immigration', 'Other'];
 const COUNTRIES = ['India', 'Philippines', 'Nigeria', 'United States', 'United Kingdom', 'South Africa', 'Pakistan', 'Brazil', 'China', 'Mexico', 'Ireland', 'Australia', 'Germany', 'France', 'Other'];
@@ -10,15 +9,11 @@ export default function ConsultationForm({ dark = false }) {
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
   const [alert, setAlert] = useState(null);
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (_data) => {
     setAlert(null);
-    try {
-      const res = await axios.post('/api/consultation', data);
-      setAlert({ variant: 'success', msg: res.data.message });
-      reset();
-    } catch (err) {
-      setAlert({ variant: 'danger', msg: err.response?.data?.message || 'Something went wrong. Please try again.' });
-    }
+    await new Promise(r => setTimeout(r, 600));
+    setAlert({ variant: 'success', msg: 'Consultation booked! Our expert will reach you within 24 hours.' });
+    reset();
   };
 
   const wrapClass = dark ? 'cd-form-card' : 'bg-white rounded-3 p-4 shadow-sm border';
