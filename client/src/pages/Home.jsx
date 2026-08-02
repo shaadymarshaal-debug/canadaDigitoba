@@ -5,9 +5,8 @@ import AboutSection       from '../components/sections/AboutSection';
 import PSWSection         from '../components/sections/PSWSection';
 import TestimonialsSection from '../components/sections/TestimonialsSection';
 import BlogSection        from '../components/sections/BlogSection';
-import FAQSection         from '../components/sections/FAQSection';
+import FAQSection, { FAQ_ITEMS } from '../components/sections/FAQSection';
 import CtaBanner          from '../components/sections/CtaBanner';
-import { FAQ_ITEMS }      from '../components/sections/FAQSection';
 
 const ORG_SCHEMA = {
   '@context': 'https://schema.org',
